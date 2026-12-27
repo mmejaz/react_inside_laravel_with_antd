@@ -1,0 +1,14 @@
+{
+    "key": "activity-logs",
+    "label": "Activity Logs",
+    "path": "/activity-logs",
+    "page": "ActivityLogsPage",
+    "permissions": [
+        "view"
+    ],
+    "menu": {
+        "group": "Administration",
+        "icon": "HistoryOutlined",
+        "order": 25
+    }
+}

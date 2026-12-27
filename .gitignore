@@ -1,10 +1,13 @@
 /.phpunit.cache
+.phpunit.result.cache
 /node_modules
 /public/build
 /public/hot
 /public/storage
 /storage/*.key
 /vendor
+.env
+.env.backup
 .env.production
 Homestead.json
 Homestead.yaml
@@ -14,3 +17,4 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/lara_react.zip

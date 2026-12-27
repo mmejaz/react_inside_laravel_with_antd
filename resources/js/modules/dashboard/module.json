@@ -1,0 +1,14 @@
+{
+    "key": "dashboard",
+    "label": "Dashboard",
+    "path": "/",
+    "page": "DashboardPage",
+    "permissions": [
+        "view"
+    ],
+    "menu": {
+        "group": "Overview",
+        "icon": "DashboardOutlined",
+        "order": 10
+    }
+}

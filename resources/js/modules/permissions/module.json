@@ -1,0 +1,14 @@
+{
+    "key": "permissions",
+    "label": "Permissions",
+    "path": "/permissions",
+    "page": "PermissionsPage",
+    "permissions": [
+        "view"
+    ],
+    "menu": {
+        "group": "Roles & rights",
+        "icon": "KeyOutlined",
+        "order": 40
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "key": "modules",
+    "label": "Module Lookups",
+    "path": "/modules",
+    "page": "ModulesPage",
+    "permissions": [
+        "view",
+        "edit"
+    ],
+    "menu": {
+        "group": "Administration",
+        "icon": "ApartmentOutlined",
+        "order": 17
+    }
+}

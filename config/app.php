@@ -17,6 +17,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // The name above the code in an authenticator app.
+    'authenticator_name' => 'ABM College',
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
@@ -55,6 +58,13 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+
+    // Which row of the Portals page this app is.
+    'portal_slug' => env('PORTAL_SLUG', 'ABM'),
+
+    // Whether a Super Admin may sign in here. Only in the Admin App: the other
+    // portals are for the people who have a role in them.
+    'super_admin_enters' => true,
 
     'asset_url' => env('ASSET_URL', '/'),
 

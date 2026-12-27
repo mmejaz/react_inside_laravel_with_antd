@@ -1,0 +1,17 @@
+{
+    "key": "branches",
+    "label": "Branches",
+    "path": "/branches",
+    "page": "BranchesPage",
+    "permissions": [
+        "view",
+        "add",
+        "edit",
+        "delete"
+    ],
+    "menu": {
+        "group": "Administration",
+        "icon": "BankOutlined",
+        "order": 13
+    }
+}

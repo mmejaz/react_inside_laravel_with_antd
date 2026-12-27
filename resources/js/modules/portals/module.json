@@ -1,0 +1,17 @@
+{
+    "key": "portals",
+    "label": "Portals",
+    "path": "/portals",
+    "page": "PortalsPage",
+    "permissions": [
+        "view",
+        "add",
+        "edit",
+        "delete"
+    ],
+    "menu": {
+        "group": "Administration",
+        "icon": "AppstoreOutlined",
+        "order": 15
+    }
+}

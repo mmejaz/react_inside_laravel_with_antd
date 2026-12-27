@@ -1,0 +1,17 @@
+{
+    "key": "users",
+    "label": "Users",
+    "path": "/users",
+    "page": "UsersPage",
+    "permissions": [
+        "view",
+        "add",
+        "edit",
+        "delete"
+    ],
+    "menu": {
+        "group": "Administration",
+        "icon": "UserOutlined",
+        "order": 20
+    }
+}

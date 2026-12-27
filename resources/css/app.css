@@ -1,40 +1,20 @@
-* {
-    margin: 0;
-    padding: 0;
-    border: none;
-    outline: none;
-    box-sizing: border-box;
-}
+/* Tailwind setup only: style with utility classes, not with rules in here. */
 
-.sidebar {
-    color: #fff;
-}
+/* Antd sits between Tailwind's reset and its utilities, so the reset cannot
+   break antd components and utility classes can still adjust them. */
+@layer theme, base, antd, components, utilities;
+@import "tailwindcss";
 
-.logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
-    color: #fff;
-    /* margin-top: 1rem; */
-}
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-.logo-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    width: 40px;
-    font-size: 1.5rem;
-    border-radius: 50%;
-    background-color: rgba(28, 17, 41, 0.88);
-}
-
-.menu-bar {
-    height: calc(100vh - 90px);
-    margin-top: 1rem;
-    gap: 2;
-    font-size: 1rem;
-    position: relative;
-    z-index: 9999;
+/* The --app-* values follow the theme drawer, see ThemeProvider.jsx. */
+@theme inline {
+    --color-primary: var(--app-primary);
+    --color-container: var(--app-container);
+    --color-sidebar: var(--app-sidebar);
+    --color-divider: var(--app-divider);
+    --color-ink: var(--app-ink);
+    --color-muted: var(--app-muted);
+    --radius-app: var(--app-radius);
+    --text-app-lg: var(--app-text-lg);
 }

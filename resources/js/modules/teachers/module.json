@@ -1,0 +1,17 @@
+{
+    "key": "teachers",
+    "label": "Teachers",
+    "path": "/teachers",
+    "page": "TeachersPage",
+    "permissions": [
+        "view",
+        "add",
+        "edit",
+        "delete"
+    ],
+    "menu": {
+        "group": "Academics",
+        "icon": "SolutionOutlined",
+        "order": 12
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "key": "roles",
+    "label": "Roles",
+    "path": "/roles",
+    "page": "RolesPage",
+    "permissions": [
+        "view",
+        "add",
+        "edit",
+        "delete"
+    ],
+    "menu": {
+        "group": "Roles & rights",
+        "icon": "SafetyCertificateOutlined",
+        "order": 30
+    }
+}

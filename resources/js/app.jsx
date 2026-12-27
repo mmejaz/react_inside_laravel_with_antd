@@ -3,10 +3,12 @@ import "../css/app.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import Home from "./Page/Home";
+import AppRoutes from "./routes";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
 import rootReducer from "./store/rootReducer";
+import queryClient from "./config/queryClient";
 
 const store = configureStore({
     reducer: rootReducer,
@@ -17,7 +19,9 @@ root.render(
     <React.StrictMode>
         <BrowserRouter>
             <Provider store={store}>
-                <Home />
+                <QueryClientProvider client={queryClient}>
+                    <AppRoutes />
+                </QueryClientProvider>
             </Provider>
         </BrowserRouter>
     </React.StrictMode>

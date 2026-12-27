@@ -2,10 +2,17 @@
 
 namespace App\Providers;
 
+use App\Listeners\EndOtherSessions;
+use App\Listeners\RecordTwoFactorChange;
+use App\Listeners\TrustDevice;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Event;
+use Laravel\Fortify\Events\RecoveryCodesGenerated;
+use Laravel\Fortify\Events\TwoFactorAuthenticationConfirmed;
+use Laravel\Fortify\Events\TwoFactorAuthenticationDisabled;
+use Laravel\Fortify\Events\ValidTwoFactorAuthenticationCodeProvided;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -18,6 +25,11 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],
+        Login::class => [EndOtherSessions::class],
+        ValidTwoFactorAuthenticationCodeProvided::class => [TrustDevice::class],
+        TwoFactorAuthenticationConfirmed::class => [RecordTwoFactorChange::class],
+        TwoFactorAuthenticationDisabled::class => [RecordTwoFactorChange::class],
+        RecoveryCodesGenerated::class => [RecordTwoFactorChange::class],
     ];
 
     /**

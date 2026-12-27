@@ -1,0 +1,17 @@
+{
+    "key": "students",
+    "label": "Students",
+    "path": "/students",
+    "page": "StudentsPage",
+    "permissions": [
+        "view",
+        "add",
+        "edit",
+        "delete"
+    ],
+    "menu": {
+        "group": "Academics",
+        "icon": "ReadOutlined",
+        "order": 11
+    }
+}

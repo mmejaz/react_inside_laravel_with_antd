@@ -32,7 +32,8 @@ return [
 
         'local' => [
             'driver' => 'local',
-            'root' => storage_path('app'),
+            // Profile pictures are here. All portals must use the same folder.
+            'root' => env('LOCAL_DISK_ROOT') ?: storage_path('app'),
             'throw' => false,
         ],
 

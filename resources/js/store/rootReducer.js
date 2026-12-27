@@ -1,7 +1,7 @@
 import { combineReducers } from "redux";
 import userSlice from "./slices/userSlice";
-import authSlice from "./slices/authSlice";
+import themeSlice from "./slices/themeSlice";
 export default combineReducers({
     userSlice,
-    authSlice,
+    themeSlice,
 });
