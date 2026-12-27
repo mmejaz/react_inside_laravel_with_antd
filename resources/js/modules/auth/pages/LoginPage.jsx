@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { LockOutlined, MailOutlined } from "@ant-design/icons";
-import { Button, Checkbox, Form, Input } from "antd";
+import { LockOutlined, LoginOutlined, MailOutlined } from "@ant-design/icons";
+import { Button, Checkbox, Divider, Form, Input } from "antd";
 import { Link, useLocation } from "react-router-dom";
 import CodeInput from "../../../components/CodeInput";
 import AuthForm from "../components/AuthForm";
@@ -63,9 +63,9 @@ const Login = () => {
                     rules={[{ required: true, message: "Please enter your code!" }]}
                 >
                     {useRecovery ? (
-                        <Input prefix={<LockOutlined />} autoComplete="off" autoFocus />
+                        <Input size="large" prefix={<LockOutlined />} autoComplete="off" autoFocus />
                     ) : (
-                        <CodeInput autoFocus />
+                        <CodeInput size="large" autoFocus />
                     )}
                 </Form.Item>
                 {login.data?.can_trust_device && (
@@ -88,6 +88,7 @@ const Login = () => {
             title="Welcome back"
             subtitle="Log in with your college account."
             submitText="Log in"
+            submitIcon={<LoginOutlined />}
             success={location.state?.message}
             request={login}
             notice={
@@ -96,7 +97,12 @@ const Login = () => {
                 "You have been signed out. Your session ended, or you logged in on another device."
             }
             onFinish={submitPassword}
-            footer={<Link to="/forgot-password">Forgot password?</Link>}
+            footer={
+                <>
+                    <Divider plain>OR</Divider>
+                    <Link to="/forgot-password" className="underline underline-offset-4">Forgot password?</Link>
+                </>
+            }
         >
             <Form.Item
                 label="Email"
@@ -104,6 +110,7 @@ const Login = () => {
                 rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
                 <Input
+                    size="large"
                     prefix={<MailOutlined />}
                     placeholder="you@example.com"
                     autoComplete="username"
@@ -114,7 +121,12 @@ const Login = () => {
                 name="password"
                 rules={[{ required: true, message: "Please input your password!" }]}
             >
-                <Input.Password prefix={<LockOutlined />} autoComplete="current-password" />
+                <Input.Password
+                    size="large"
+                    prefix={<LockOutlined />}
+                    placeholder="Enter your password"
+                    autoComplete="current-password"
+                />
             </Form.Item>
         </AuthForm>
     );

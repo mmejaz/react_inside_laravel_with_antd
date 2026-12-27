@@ -25,6 +25,7 @@ export default function ForgotPassword() {
                 rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
                 <Input
+                    size="large"
                     prefix={<MailOutlined />}
                     placeholder="you@example.com"
                     autoComplete="username"

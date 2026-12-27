@@ -1,15 +1,17 @@
 import React from "react";
 import { Alert, Button, Form } from "antd";
-import { LogoMark } from "../../../components/Logo";
-import { BRAND_NAME } from "../../../config/brand";
 import errorMessage from "../../../utils/errorMessage";
+import AuthLayout from "./AuthLayout";
 
-// Shared shell for the auth pages: coloured area, heading, server error, form.
+// Shared shell for the auth pages: heading, server messages, form.
+// The fields inside are size="large" one by one: on the Form it would also make
+// the labels as high as the fields.
 // `request` is the mutation from hooks/useAuth.js that the form sends.
 export default function AuthForm({
     title,
     subtitle,
     submitText,
+    submitIcon,
     request,
     success,
     notice,
@@ -18,43 +20,44 @@ export default function AuthForm({
     ...formProps
 }) {
     return (
-        <div className="grid min-h-screen grid-rows-[auto_1fr] bg-container md:grid-cols-[minmax(0,1.15fr)_minmax(400px,1fr)] md:grid-rows-[auto]">
-            {/* The college image goes here. */}
-            <div className="h-40 bg-primary md:sticky md:top-0 md:h-screen" />
-            <main className="flex flex-col px-6 pt-7 pb-8 md:justify-center md:px-8 md:py-12">
-                <div className="mx-auto w-full max-w-[380px] text-ink">
-                    <div className="mb-6 flex items-center gap-3 text-[17px] font-semibold md:mb-10">
-                        <LogoMark />
-                        {BRAND_NAME}
-                    </div>
-                    <h1 className="mb-2 font-serif text-3xl md:text-4xl">{title}</h1>
-                    <p className="mb-6 text-base text-muted md:mb-8">{subtitle}</p>
-                    <Form layout="vertical" size="large" requiredMark={false} {...formProps}>
-                        {request.error && (
-                            <Form.Item>
-                                <Alert type="error" title={errorMessage(request.error)} showIcon />
-                            </Form.Item>
-                        )}
-                        {notice && (
-                            <Form.Item>
-                                <Alert type="warning" title={notice} showIcon />
-                            </Form.Item>
-                        )}
-                        {success && (
-                            <Form.Item>
-                                <Alert type="success" title={success} showIcon />
-                            </Form.Item>
-                        )}
-                        {children}
-                        <Form.Item>
-                            <Button type="primary" htmlType="submit" loading={request.isPending} block>
-                                {submitText}
-                            </Button>
-                        </Form.Item>
-                        <div className="text-center">{footer}</div>
-                    </Form>
+        <AuthLayout>
+            <h1 className="mt-7 text-center text-3xl font-bold sm:text-4xl">{title}</h1>
+            <p className="mt-2 mb-8 text-center text-app-lg text-muted">{subtitle}</p>
+            <Form layout="vertical" requiredMark={false} {...formProps}>
+                {request.error && (
+                    <Form.Item>
+                        <Alert type="error" title={errorMessage(request.error)} showIcon />
+                    </Form.Item>
+                )}
+                {notice && (
+                    <Form.Item>
+                        <Alert type="warning" title={notice} showIcon />
+                    </Form.Item>
+                )}
+                {success && (
+                    <Form.Item>
+                        <Alert type="success" title={success} showIcon />
+                    </Form.Item>
+                )}
+                {children}
+                <Form.Item>
+                    <Button
+                        type="primary"
+                        htmlType="submit"
+                        size="large"
+                        icon={submitIcon}
+                        loading={request.isPending}
+                        block
+                        className="font-semibold"
+                    >
+                        {submitText}
+                    </Button>
+                </Form.Item>
+                {/* A dark theme colour would be hard to read on the dark side. */}
+                <div className="text-center dark:[&_a]:text-[color-mix(in_srgb,var(--app-primary),white_40%)] dark:[&_button]:text-[color-mix(in_srgb,var(--app-primary),white_40%)]">
+                    {footer}
                 </div>
-            </main>
-        </div>
+            </Form>
+        </AuthLayout>
     );
 }

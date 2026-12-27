@@ -35,6 +35,7 @@ export default function ResetPassword() {
                 rules={[{ required: true, type: "email", message: "Please enter a valid email!" }]}
             >
                 <Input
+                    size="large"
                     prefix={<MailOutlined />}
                     placeholder="you@example.com"
                     autoComplete="username"
@@ -45,7 +46,7 @@ export default function ResetPassword() {
                 name="password"
                 rules={[{ required: true, message: "Please enter a new password!" }, strongPassword]}
             >
-                <Input.Password prefix={<LockOutlined />} autoComplete="new-password" />
+                <Input.Password size="large" prefix={<LockOutlined />} autoComplete="new-password" />
             </Form.Item>
             <Form.Item
                 label="Confirm password"
@@ -61,7 +62,7 @@ export default function ResetPassword() {
                     }),
                 ]}
             >
-                <Input.Password prefix={<LockOutlined />} autoComplete="new-password" />
+                <Input.Password size="large" prefix={<LockOutlined />} autoComplete="new-password" />
             </Form.Item>
         </AuthForm>
     );
