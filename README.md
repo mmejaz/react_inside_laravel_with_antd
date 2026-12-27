@@ -181,6 +181,8 @@ Docker runs both portals on one central MySQL. Vite stays outside, on the comput
 
 ### Every day
 
+On Windows, double-click `start.cmd`. It starts Docker Desktop, the containers, and Vite for both projects in two minimized windows. What already runs is left alone. The commands for each part:
+
 | Command, in this project | What it does |
 | --- | --- |
 | `docker compose up -d` | Starts both portals and the database |
@@ -392,7 +394,7 @@ Then choose a password with **Forgot password?** on the login page, and turn on 
 | Signed out again and again | The same user is signed in on another device, or `SESSION_DRIVER` is not `database` |
 | "Page expired" (419) while both apps are open | Both run on the same host name. Open this one at `127.0.0.1` and the Student Portal at `localhost` |
 | "502 Bad Gateway" in Docker | PHP is still starting. See `docker compose logs admin student` |
-| A blank page | Vite is not running, or `npm run build` has not been run |
+| A blank page | Vite is not running (`start.cmd` starts it), or `npm run build` has not been run |
 | A new module does not show | Run `php artisan modules:sync`, give a role the permission, and check that the module is not hidden in Module Lookups |
 | Links in emails open the wrong site | `APP_URL` is wrong |
 | Tests refuse to start | The settings are cached. Run `php artisan config:clear` |
