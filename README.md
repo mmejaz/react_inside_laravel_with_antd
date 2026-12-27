@@ -17,6 +17,7 @@ It is one of two applications that work on the same database:
 - [Technology](#technology)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Docker](#docker)
 - [Environment settings](#environment-settings)
 - [Commands](#commands)
 - [Project structure](#project-structure)
@@ -141,6 +142,61 @@ Teacher, Guardian, Alumni, Accountant and HR Manager start without permissions. 
 
 The seeder can be run again safely: it does not change what already exists.
 
+## Docker
+
+Docker runs both portals on one central MySQL. Vite stays outside, on the computer itself: it starts faster there, changes show at once, and Docker has less to do.
+
+| Container | What it is | Address |
+| --- | --- | --- |
+| `web` | nginx, for both portals | http://127.0.0.1:8001 and http://localhost:8003 |
+| `admin` | PHP of the Admin App | |
+| `student` | PHP of the Student Portal | |
+| `db` | The central MySQL 8.4 | `127.0.0.1:3308` |
+| `phpmyadmin` | Only when asked for | http://127.0.0.1:8081 |
+
+### The first time
+
+1. Put both projects next to each other and install their packages, as in steps 1 and 2 of [Installation](#installation). Composer and npm run on the computer, not in Docker.
+2. Make the `.env` of both projects. These must be the same in both:
+
+   ```ini
+   APP_KEY=the same key
+   DB_HOST=127.0.0.1
+   DB_PORT=3308
+   DB_DATABASE=abm
+   DB_USERNAME=abm
+   DB_PASSWORD=a password of your own
+   ```
+
+   The database is made with this name, user and password when it starts for the first time. Changing them later in `.env` does not change the database.
+
+3. Start everything, and make the tables:
+
+   ```bash
+   docker compose up -d
+   docker compose exec admin php artisan migrate --seed
+   ```
+
+   The first start copies `vendor/` into Docker, which takes about a minute. Until then the pages answer "502 Bad Gateway".
+
+### Every day
+
+| Command, in this project | What it does |
+| --- | --- |
+| `docker compose up -d` | Starts both portals and the database |
+| `npm run dev` | Starts Vite. Run it in each project you work on |
+| `docker compose stop` | Stops everything. The data stays |
+| `docker compose restart admin student` | After `composer install` or `composer update`, to take over the new packages |
+| `docker compose exec admin php artisan ...` | An artisan command in the Admin App (`student` for the other) |
+| `docker compose logs -f admin student` | Shows PHP's messages |
+| `docker compose --profile tools up -d phpmyadmin` | Starts phpMyAdmin. Sign in with `DB_USERNAME` and `DB_PASSWORD` |
+
+To work without Vite, run `npm run build` in both projects once.
+
+> `docker compose down -v` deletes the central database with all its data. `docker compose down` without `-v` keeps it.
+
+This setup is for development. The code is mounted from the computer, so a change in PHP shows within two seconds, without a new build.
+
 ## Environment settings
 
 | Setting | Value |
@@ -169,6 +225,9 @@ Never commit `.env`.
 ## Project structure
 
 ```text
+compose.yaml            Both portals and the database in Docker
+docker/                 The PHP image and the nginx settings
+
 app/
 ├── Actions/Fortify/    Sign-in, password change and password reset
 ├── Auth/               Finds a user by the hash of the email
@@ -332,6 +391,7 @@ Then choose a password with **Forgot password?** on the login page, and turn on 
 | Correct password, but sign-in is refused | The user's role has no permission in this portal, or `APP_KEY` was changed |
 | Signed out again and again | The same user is signed in on another device, or `SESSION_DRIVER` is not `database` |
 | "Page expired" (419) while both apps are open | Both run on the same host name. Open this one at `127.0.0.1` and the Student Portal at `localhost` |
+| "502 Bad Gateway" in Docker | PHP is still starting. See `docker compose logs admin student` |
 | A blank page | Vite is not running, or `npm run build` has not been run |
 | A new module does not show | Run `php artisan modules:sync`, give a role the permission, and check that the module is not hidden in Module Lookups |
 | Links in emails open the wrong site | `APP_URL` is wrong |
